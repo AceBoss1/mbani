@@ -47,22 +47,80 @@ The app defaults to **regtest**. Per Breez's [testing guide](https://sdk-doc-spa
 
 Lightning and the phone-number address need a mainnet build with small real amounts, which also needs a Breez API key.
 
-### Run it
+### Run it on an Android phone
 
-You need Node 20+, and either Android Studio (Android) or Xcode on a Mac (iOS). The Breez SDK has native code, so **Expo Go won't work**; the app runs as a development build.
+The Breez SDK has native code, so **Expo Go won't work**. You need your own build of the app (an APK). There are two ways; the first needs no Android Studio.
+
+**You need on your computer:** Node.js 20 or newer, and Git.
 
 ```sh
-cd app
-cp .env.example .env      # defaults to regtest, no key needed
+git clone https://github.com/AceBoss1/mbani
+cd mbani/app
 npm install
-npx expo run:android      # or: npx expo run:ios
 ```
 
-After the first native build, `npm start` starts the bundler for the installed dev build. `npm run typecheck` checks the TypeScript.
+#### Option A: cloud build with EAS (no Android Studio)
+
+Expo's EAS Build makes the APK on their servers. The free plan includes up to 15 Android builds; free builds can wait in a queue at busy times.
+
+1. Make a free account at expo.dev.
+2. Install the EAS tool and sign in:
+   ```sh
+   npm install -g eas-cli
+   eas login
+   ```
+3. Link the app to your Expo account (once). This adds a project id to `app.json`; commit that change.
+   ```sh
+   eas init
+   ```
+4. Build the test-money APK:
+   ```sh
+   eas build -p android --profile preview
+   ```
+5. When it finishes, EAS shows a link and a QR code. Open it on the Android phone, download the APK and install it. Android will ask you to allow installs from your browser; Play Protect may warn that the app is unknown, which is expected for a test build.
+
+The `preview` build runs on regtest and needs **no Breez API key**. Share the same link with your test users so they can install it too.
+
+#### Option B: build on your own computer
+
+Install Android Studio (it brings the Android SDK and Java), switch on **Developer options > USB debugging** on the phone, plug it in, then:
+
+```sh
+cp .env.example .env
+npx expo run:android
+```
+
+This makes a development build and installs it on the phone. Keep the terminal open: the app loads its code from your computer, so phone and computer must be on the same Wi-Fi.
+
+#### Try it with sample users on test money
+
+Use two or three Android phones, one wallet per phone. "Reset this test wallet" deletes that phone's wallet and its test coins, so don't use it to switch users.
+
+1. **Phone A:** open Mbani, pick the country, enter a number, tap **Create my wallet**.
+2. **Get test coins:** tap **Receive > Bitcoin address** and copy it. Send test bitcoin to it from the Lightspark regtest faucet (linked from Breez's [testing guide](https://sdk-doc-spark.breez.technology/guide/testing.html)). Breez credits a regtest deposit after 1 confirmation; tap **Refresh** after a few minutes.
+3. **Phone B:** create a wallet the same way, tap **Receive > Spark address** and share it with phone A.
+4. **Phone A:** paste it under **Send**, enter an amount in sats, tap **Send**. Refresh both phones and check the balances moved.
+5. Note anything confusing in the screens; that's what this round is for.
+
+Lightning invoices and the phone-number Lightning address don't work on regtest (Breez's test network has no Lightning). They need the `mainnet` build below.
+
+#### Live build (real money, small amounts)
+
+Add the Breez key to Expo as an environment variable for the `production` environment, either on expo.dev (your project > Environment variables) or with:
+
+```sh
+eas env:create --name EXPO_PUBLIC_BREEZ_API_KEY --environment production
+```
+
+It asks for the value; choose "sensitive" visibility. Then build with `eas build -p android --profile mainnet`. This wallet holds real bitcoin, so use small amounts. For Option B, put the key and `EXPO_PUBLIC_MBANI_NETWORK=mainnet` in `app/.env` instead.
+
+After the first native build, `npm start` starts the bundler for an installed development build, and `npm run typecheck` checks the TypeScript.
 
 ### Where the Breez API key goes
 
 Put it in `app/.env` as `EXPO_PUBLIC_BREEZ_API_KEY=...` (request one through the form in Breez's [Getting Started](https://sdk-doc-spark.breez.technology/guide/getting_started.html) guide). `.env` is git-ignored; never commit a key. Note that `EXPO_PUBLIC_` values are built into the app itself, so treat the key as visible to anyone with the app, and keep real server-side secrets out of the app entirely.
+
+Cloud builds on EAS don't read `app/.env` (it isn't uploaded because git ignores it). For those, store the key as an Expo environment variable, as in "Live build" above. Regtest builds need no key.
 
 Settings in `app/.env`:
 
@@ -75,6 +133,7 @@ Settings in `app/.env`:
 ### Code map
 
 ```
+app/eas.json        Cloud build profiles: preview (regtest), development, mainnet
 app/App.tsx         Screens: onboarding, home (balance, Lightning address, receive, send)
 app/src/config.ts   Network and key settings from .env
 app/src/phone.ts    Phone number -> international digits -> Lightning address username
