@@ -263,7 +263,7 @@ $("#clist").innerHTML=countries.map(c=>`<div class="c"><div class="st${c[1]==="N
 {let s="",seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
  for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&r()>.52)s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
- s+=finder(0,0)+finder(14,0)+finder(0,14)+`<rect x="8" y="8" width="5" height="5" fill="#fab905"/><path d="M11.2 8.6 9 11h1.6l-.6 1.6 2.2-2.6h-1.6z" fill="#14110f"/>`;
+ s+=finder(0,0)+finder(14,0)+finder(0,14)+`<rect x="6.5" y="6.5" width="8" height="8" fill="#fff"/><image href="assets/mbani-app-icon-128.png" x="7" y="7" width="7" height="7"/>`;
  $("#qr").innerHTML=`<g fill="#14110f">${s}</g>`;}
 const dlg=$("#demo");let u=null;
 const fmt=n=>u.cur+Math.abs(n).toLocaleString("en",{maximumFractionDigits:0});
