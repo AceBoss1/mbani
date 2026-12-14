@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Mbani",
+    "slug": "mbani",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mbani.wallet.dev"
+    },
+    "android": {
+      "package": "com.mbani.wallet.dev",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@breeztech/breez-sdk-spark-react-native",
+      "expo-secure-store"
+    ]
+  }
+}
