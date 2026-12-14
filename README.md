@@ -16,6 +16,8 @@ app/       Wallet prototype: Expo (React Native) app on the Breez SDK (Spark)
 
 Plain HTML, CSS and JavaScript, no build step.
 
+**Live site:** https://aceboss1.github.io/mbani/ (GitHub Pages). The workflow in `.github/workflows/pages.yml` publishes `landing/` whenever something in that folder changes on `main`, and you can run it by hand from the Actions tab (Deploy landing page > Run workflow). One-time set-up: in the repo's **Settings > Pages**, set **Source** to **GitHub Actions**. All asset paths are relative, so the page works under the `/mbani/` subpath.
+
 ```sh
 cd landing
 python3 -m http.server 8080
